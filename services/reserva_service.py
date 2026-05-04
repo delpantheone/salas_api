@@ -13,7 +13,7 @@ class ErrosValidacoes(Exception):
 
 
 def criar_usuario(nome: str, email: str) -> Usuario:
-    erros = []
+    erros: list[str] = []
     if email in db.emails:
         erros.append(f"O email '{email}' já existe no sistema")
     if nome in (u.nome for u in db.usuarios.values()):
@@ -32,7 +32,7 @@ def listar_usuarios() -> ValuesView[Usuario]:
 
 
 def criar_sala(nome: str, capacidade: int, bloco: str) -> Sala:
-    erros = []
+    erros: list[str] = []
     if capacidade <= 0:
         erros.append("Em uma sala deve caber no mínimo 1 pessoa")
     if nome in (s.nome for s in db.salas.values()):
@@ -50,7 +50,7 @@ def listar_salas() -> ValuesView[Sala]:
 
 
 def criar_reserva(usuario_id: int, sala_id: int, data: str, hora_inicio: str, hora_fim: str) -> Reserva:
-    erros = []
+    erros: list[str] = []
     formato = "%H:%M"
     h_inicio = datetime.strptime(hora_inicio, formato)
     h_fim = datetime.strptime(hora_fim, formato)
